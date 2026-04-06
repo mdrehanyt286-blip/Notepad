@@ -1,0 +1,5 @@
+{
+  "name": "Telugu Notepad",
+  "description": "A modern Telugu language notepad with real-time cloud sync, GitHub backup, and rich text editing.",
+  "requestFramePermissions": ["microphone", "geolocation"]
+}

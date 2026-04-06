@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ramabhadra&family=NTR&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-telugu: "Ramabhadra", "NTR", sans-serif;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 font-sans;
+}
+
+.telugu-text {
+  font-family: var(--font-telugu);
+}
+
+.glass {
+  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+}
+
+.dark .glass {
+  @apply bg-slate-900/70 backdrop-blur-md border border-slate-800/20 shadow-xl;
+}
+
+/* Rich Text Editor Styles */
+.ql-container {
+  font-family: var(--font-telugu) !important;
+  font-size: 1.125rem !important;
+}
+
+.ql-editor {
+  min-height: 300px;
+}
+
