@@ -21,7 +21,8 @@ authRouter.post('/register', asyncRoute((req, res) => {
   const email = body.email.toLowerCase().trim();
   if (one('SELECT id FROM users WHERE email = ?', email)) throw new ApiError(409, 'An account with this email already exists.', 'email_taken');
   const id = randomId('usr_');
-  const role = email === config.adminEmail ? 'owner' : 'user';
+  const firstUser = Number(one<{ n: number }>('SELECT COUNT(*) AS n FROM users')?.n || 0) === 0;
+  const role = email === config.adminEmail || (config.devAutoAdmin && firstUser) ? 'owner' : 'user';
   run('INSERT INTO users(id,email,name,password_hash,role,created_at) VALUES(?,?,?,?,?,?)', id, email, body.name.slice(0, 80), hashPassword(body.password), role, now());
   audit(id, 'register', email);
   const user = one<UserRow>('SELECT * FROM users WHERE id = ?', id)!;
@@ -43,7 +44,9 @@ authRouter.post('/google', asyncRoute(async (req, res) => {
   let user = one<UserRow>('SELECT * FROM users WHERE email = ?', identity.email);
   if (!user) {
     const id = randomId('usr_');
-    run('INSERT INTO users(id,email,name,password_hash,role,created_at) VALUES(?,?,?,?,?,?)', id, identity.email, identity.name, hashPassword(randomId('oauth_')), identity.email === config.adminEmail ? 'owner' : 'user', now());
+    const firstUser = Number(one<{ n: number }>('SELECT COUNT(*) AS n FROM users')?.n || 0) === 0;
+    const role = identity.email === config.adminEmail || (config.devAutoAdmin && firstUser) ? 'owner' : 'user';
+    run('INSERT INTO users(id,email,name,password_hash,role,created_at) VALUES(?,?,?,?,?,?)', id, identity.email, identity.name, hashPassword(randomId('oauth_')), role, now());
     user = one<UserRow>('SELECT * FROM users WHERE id = ?', id)!;
   }
   if (!user.enabled) throw new ApiError(403, 'This account has been disabled.', 'account_disabled');
