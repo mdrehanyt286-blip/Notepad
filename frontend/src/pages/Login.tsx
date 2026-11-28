@@ -114,7 +114,7 @@ export function LoginPage() {
 
           <div className="mt-6 rounded-xl border border-gold/20 bg-gold/[0.05] p-3 text-[11px] leading-relaxed text-slate-400">
             <div className="mb-1 flex items-center gap-1.5 font-medium text-gold-light">
-              <KeyRound size={13} /> Demo note
+              <KeyRound size={13} /> Provider setup
             </div>
             AI provider keys are configured server-side by the owner in Settings / Admin. Secret keys are never stored in this browser, so features requiring a provider will show a configuration state until a key is added.
           </div>
