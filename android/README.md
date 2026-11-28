@@ -47,7 +47,8 @@ bash scripts/install-apk.sh
 This copies `REHANVIP-AI.apk` to `/sdcard/Download/` and opens Android's installer.
 Allow **Install unknown apps** for the file manager/installer when prompted.
 
-Package: `com.rehanvip.ai` · minSdk 21 · targetSdk 35 · signed with a local debug key.
+Package: `com.rehanvip.ai` · minSdk 21 · targetSdk 35 · signed with `android/rehanvip.jks`.
+The keystore is created once and reused, so future builds are **updates**, not fresh installs.
 
 ## Files
 

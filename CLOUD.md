@@ -1,5 +1,9 @@
 # Making REHANVIP AI reachable 24/7 from anywhere
 
+> **Deployed:** <https://rehanvip-ai.onrender.com> via the free Render Blueprint from branch
+> `rehanvip-ai` of `mdrehanyt286-blip/Notepad`. Health: `/api/health`. The APK is built with this
+> URL. Free tier sleeps on inactivity and has ephemeral storage — see Path B for always-on.
+
 Phone-only mode (`scripts/serve-24x7.sh`) works while the phone is on, but the app is only on
 `127.0.0.1`. For a public, stable URL there are two practical paths. Pick one; the frontend and APK
 both read the backend URL from configuration, so no code changes are needed.

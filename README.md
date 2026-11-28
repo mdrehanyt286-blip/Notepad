@@ -2,6 +2,9 @@
 
 **YOUR PERSONAL ALL-IN-ONE AI AGENT** · Owner: **REHAN**
 
+🌐 **Live:** [https://rehanvip-ai.onrender.com](https://rehanvip-ai.onrender.com)
+(Render free — sleeps after inactivity, first open may take ~30–60 seconds.)
+
 A complete, original, local-first AI agent platform: premium dark UI, real provider integrations, multi-step agent loop, coding workspace, voice, image/video generation, tasks, long-term memory, tools center, manual UPI premium and an owner-only admin panel.
 
 No fake generation results. No secrets in the browser. No paid VPS required.
@@ -78,9 +81,10 @@ Owner account: on server start, `ADMIN_EMAIL` becomes the owner (password `ADMIN
 
 ## 3b. Android APK + 24/7 on the phone
 
-The signed WebView APK is in [`android/REHANVIP-AI.apk`](android/README.md). It connects to
-`http://127.0.0.1:8000` by default, supports microphone, file upload and back navigation, and
-shows a setup screen with a **Connect** button if the backend is not reachable.
+The signed WebView APK is in [`android/REHANVIP-AI.apk`](android/README.md). The shipped APK is
+built with the live backend URL `https://rehanvip-ai.onrender.com`; it supports microphone, file
+upload and back navigation, and shows a setup screen with a **Connect** button if the backend is
+not reachable. Rebuild with `APP_URL=http://127.0.0.1:8000 bash android/build.sh` for local-only use.
 
 Install it from this device:
 

@@ -8,7 +8,7 @@ ANDROID_JAR="${ANDROID_JAR:-$HOME/.cache/rehanvip-android/android.jar}"
 APP_URL="${APP_URL:-http://127.0.0.1:8000}"
 OUT="$DIR/build"
 APK="$DIR/REHANVIP-AI.apk"
-KEYSTORE="$OUT/rehanvip.jks"
+KEYSTORE="$DIR/rehanvip.jks"
 STORE_PASS="rehanvip"
 
 if [ ! -f "$ANDROID_JAR" ]; then
@@ -50,10 +50,12 @@ cp "$OUT/dex/classes.dex" "$OUT/classes.dex"
 (cd "$OUT" && zip -q unsigned.apk classes.dex)
 
 echo "[6/6] Signing APK"
-keytool -genkeypair -storetype JKS -keystore "$KEYSTORE" \
-  -alias rehanvip -keyalg RSA -keysize 2048 -validity 10000 \
-  -storepass "$STORE_PASS" -keypass "$STORE_PASS" \
-  -dname "CN=REHANVIP AI, OU=REHAN, O=REHANVIP, L=IN, ST=IN, C=IN" >/dev/null 2>&1
+if [ ! -f "$KEYSTORE" ]; then
+  keytool -genkeypair -storetype JKS -keystore "$KEYSTORE" \
+    -alias rehanvip -keyalg RSA -keysize 2048 -validity 10000 \
+    -storepass "$STORE_PASS" -keypass "$STORE_PASS" \
+    -dname "CN=REHANVIP AI, OU=REHAN, O=REHANVIP, L=IN, ST=IN, C=IN" >/dev/null 2>&1
+fi
 
 apksigner sign \
   --ks "$KEYSTORE" --ks-key-alias rehanvip \
