@@ -26,6 +26,10 @@ services:
         value: /app/server/data/rehanvip.db
       - key: SECRET_KEY
         generateValue: true
+      - key: DEV_AUTO_ADMIN
+        value: false
+      - key: ALLOW_REGISTRATION
+        value: true
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PASSWORD
