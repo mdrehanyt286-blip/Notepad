@@ -2,7 +2,7 @@ services:
   - type: web
     name: rehanvip-ai
     runtime: node
-    plan: starter
+    plan: free
     region: singapore
     buildCommand: |
       corepack enable
@@ -11,10 +11,6 @@ services:
       pnpm --dir frontend build
     startCommand: pnpm --dir server start
     healthCheckPath: /api/health
-    disk:
-      name: rehanvip-data
-      mountPath: /app/server/data
-      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
@@ -22,8 +18,6 @@ services:
         value: 8000
       - key: HOST
         value: 0.0.0.0
-      - key: DB_PATH
-        value: /app/server/data/rehanvip.db
       - key: SECRET_KEY
         generateValue: true
       - key: DEV_AUTO_ADMIN
@@ -35,8 +29,6 @@ services:
       - key: ADMIN_PASSWORD
         sync: false
       - key: ALLOWED_ORIGINS
-        sync: false
-      - key: FRONTEND_URL
         sync: false
       - key: OPENROUTER_API_KEY
         sync: false
