@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REHANVIP AI</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 10%, #15245a 0, #070b1b 55%, #050914 100%);
+      color: #e8edff;
+    }
+    .card {
+      width: min(100%, 460px); padding: 28px; border-radius: 24px;
+      background: rgba(16, 24, 54, .82); border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 24px 80px rgba(0,0,0,.5); backdrop-filter: blur(14px);
+    }
+    .mark { font-size: 34px; letter-spacing: 2px; }
+    h1 { margin: 10px 0 4px; font-size: 22px; background: linear-gradient(90deg,#7aa2ff,#d4af37); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .tag { margin: 0 0 22px; font-size: 11px; letter-spacing: .16em; color: #93a4cc; }
+    p { font-size: 14px; line-height: 1.6; color: #b9c6e8; }
+    pre {
+      overflow-x: auto; padding: 14px; border-radius: 12px; font-size: 12px;
+      background: #050914; border: 1px solid rgba(122,162,255,.25); color: #d4af37;
+    }
+    input {
+      width: 100%; margin: 12px 0; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.16); background: rgba(5,9,20,.8); color: #fff; font-size: 14px;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      flex: 1; min-width: 130px; padding: 12px 16px; border: 0; border-radius: 12px; cursor: pointer;
+      font-weight: 700; font-size: 13px; color: #050914;
+      background: linear-gradient(90deg,#7aa2ff,#d4af37);
+    }
+    button.secondary { background: rgba(255,255,255,.1); color: #e8edff; border: 1px solid rgba(255,255,255,.16); }
+    .small { font-size: 11px; color: #7486ad; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark">👑</div>
+    <h1>REHANVIP AI</h1>
+    <p class="tag">YOUR PERSONAL ALL-IN-ONE AI AGENT</p>
+    <p>Backend abhi is device par chal nahi raha. Termux me ye ek baar chalao:</p>
+    <pre>cd rehanvip
+bash scripts/dev.sh</pre>
+    <p>Server start hone do (API: <b>http://localhost:8000/api/health</b>), phir neeche <b>Connect</b> dabao.</p>
+    <input id="url" value="http://127.0.0.1:8000" spellcheck="false" aria-label="Backend URL" />
+    <div class="row">
+      <button onclick="connect()">Connect</button>
+      <button class="secondary" onclick="retry()">Retry</button>
+    </div>
+    <p class="small">Agar app aur server alag device par hain, to upar LAN address likho, jaise http://192.168.1.5:8000</p>
+  </div>
+  <script>
+    function bridge() { return window.RehanVIP || null }
+    function retry() { var b = bridge(); if (b) b.retry(); else location.reload() }
+    function connect() {
+      var value = document.getElementById('url').value.trim()
+      var b = bridge()
+      if (b) b.setUrl(value)
+      else location.href = value
+    }
+    window.onload = function () {
+      var b = bridge()
+      if (b && b.getUrl) document.getElementById('url').value = b.getUrl()
+    }
+  </script>
+</body>
+</html>

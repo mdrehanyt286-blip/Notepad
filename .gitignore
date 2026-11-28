@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+server/data/*
+!server/data/.gitkeep
+*.log
+.DS_Store
+android/build/
+android/*.apk
+android/*.idsig
